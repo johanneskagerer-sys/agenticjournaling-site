@@ -797,6 +797,68 @@ body {
   border-bottom-color: var(--ink);
 }
 
+/* ── Shared footer: four places, one thread (canonical block: johanneskagerer.de brief lp-twebaudit07 §8) ── */
+.site-family {
+  margin: 0 0 var(--space-4) 0;
+}
+
+.site-family ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.site-family a,
+.site-family .family-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(var(--space-7) - var(--space-1));
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-1);
+  text-decoration: none;
+}
+
+.site-family .family-name {
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.site-family .family-line {
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.site-family .family-current .family-name {
+  color: var(--ink-soft);
+}
+
+.site-family a:hover .family-name {
+  color: var(--accent-ink);
+}
+
+.site-family a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 768px) {
+  .site-family ul {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+  }
+}
+
 /* ─────────────────────────────────────
    Responsive: Tablet (≤ 991px)
    ───────────────────────────────────── */
