@@ -197,6 +197,51 @@ body {
   margin: auto;
 }
 
+/* Product screenshot (lp-twebaudit04-i1): the Room in a phone frame, placed as
+   delivered. Phone: a gentle peek under the step-in button, top of the screen
+   visible, so the first screen holds both. Desktop: beside the words. */
+.hero-shot {
+  position: relative;
+  width: 168px;
+  height: 200px;
+  margin: var(--space-6) auto 0;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.hero-shot-img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media screen and (min-width: 992px) {
+  .section-hero-aj.has-shot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+  }
+
+  .section-hero-aj.has-shot .hero-container {
+    margin: 0;
+    max-width: 640px;
+  }
+
+  .hero-shot {
+    flex: none;
+    width: 280px;
+    height: auto;
+    aspect-ratio: 9 / 19.5;
+    margin: 0;
+    border-radius: 32px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .heading-main {
   opacity: 0.88;
   color: var(--ink);

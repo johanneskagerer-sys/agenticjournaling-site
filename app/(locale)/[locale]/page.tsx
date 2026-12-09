@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { CHROME, homeJsonLd, homeMetadata } from "@/lib/chrome";
 import { LOCALES, isLocale, localePath, type Locale } from "@/lib/locale";
 import { notFound } from "next/navigation";
+import { roomShot } from "@/lib/screenshot";
 
 export const dynamic = "force-static";
 
@@ -30,10 +32,11 @@ export default async function Home({
   const locale: Locale = raw;
   const t = CHROME[locale];
   const essayHref = localePath(locale, "essay");
+  const shot = roomShot();
 
   return (
     <>
-      <section className="section-hero section-hero-aj">
+      <section className={`section-hero section-hero-aj${shot ? " has-shot" : ""}`}>
         <div className="hero-container settle">
           <h1 className="heading-main">
             {t.triad[0]}
@@ -51,6 +54,19 @@ export default async function Home({
             {t.cta}
           </Link>
         </div>
+        {shot && (
+          <figure className="hero-shot settle">
+            <Image
+              src={shot.src}
+              alt={t.screenshotAlt}
+              fill
+              sizes="(min-width: 992px) 280px, 160px"
+              fetchPriority="high"
+              loading="eager"
+              className="hero-shot-img"
+            />
+          </figure>
+        )}
       </section>
 
       <section className="section-weeks">
@@ -78,7 +94,7 @@ export default async function Home({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: homeJsonLd(locale) }}
+        dangerouslySetInnerHTML={{ __html: homeJsonLd(locale, shot) }}
       />
       <Footer locale={locale} />
     </>

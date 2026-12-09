@@ -19,6 +19,7 @@ export type ChromeStrings = {
   lead: string;
   subline: string;
   essayLink: string;
+  screenshotAlt: string;
   cta: string;
   weeksHeading: string;
   weeksSub: string;
@@ -35,6 +36,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "Where your inner parts have agency — they meet what you journal, speak in their own voice, and come into relationship with you — helping you see, value and integrate what lives inside you.",
     subline: "Built to be inhabited, not subscribed to.",
     essayLink: "What is agentic journaling?",
+    screenshotAlt:
+      "The Room in agenticjournaling on a phone: a short sample conversation in which a person writes and one of their inner parts answers in its own voice.",
     cta: "Step in",
     weeksHeading: "What I’d love to hear",
     weeksSub:
@@ -63,6 +66,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "Wo deine inneren Anteile Handlungsraum haben — sie begegnen dem, was du schreibst, sprechen mit eigener Stimme und treten in Beziehung zu dir — damit du sehen, würdigen und integrieren kannst, was in dir lebt.",
     subline: "Gebaut, um bewohnt zu werden – ein Zuhause statt eines Abos.",
     essayLink: "Was ist agentic journaling?",
+    screenshotAlt:
+      "Der Room in agenticjournaling auf dem Handy: ein kurzes Beispielgespräch, in dem eine Person schreibt und einer ihrer inneren Anteile mit eigener Stimme antwortet.",
     cta: "Tritt ein",
     weeksHeading: "Was ich gern von dir hören würde",
     weeksSub:
@@ -91,6 +96,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "你的内在部分在这里拥有能动性——它们回应你写下的文字，用自己的声音说话，并与你建立关系——帮助你看见、珍视并整合内心所拥有的一切。",
     subline: "生来是要被居住，而不是被订阅。",
     essayLink: "什么是 agentic journaling？",
+    screenshotAlt:
+      "手机上的 agenticjournaling 的 Room：一段简短的示例对话，一个人在书写，他内在的一个部分用自己的声音回应。",
     cta: "走进来",
     weeksHeading: "我想听你说的",
     weeksSub:
@@ -119,6 +126,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "ที่ซึ่งส่วนต่าง ๆ ภายในตัวคุณมีความเป็นผู้กระทำ — พวกเขาตอบรับสิ่งที่คุณเขียน พูดด้วยเสียงของตัวเอง และเข้าสู่ความสัมพันธ์กับคุณ — เพื่อช่วยให้คุณมองเห็น เห็นคุณค่า และหลอมรวมสิ่งที่มีชีวิตอยู่ภายในตัวคุณ",
     subline: "สร้างมาเพื่ออยู่อาศัย ไม่ใช่เพื่อสมัครสมาชิก",
     essayLink: "agentic journaling คืออะไร",
+    screenshotAlt:
+      "Room ของ agenticjournaling บนโทรศัพท์: บทสนทนาตัวอย่างสั้น ๆ ที่คนหนึ่งเขียน และส่วนหนึ่งในตัวเขาตอบด้วยเสียงของตัวเอง",
     cta: "ก้าวเข้ามา",
     weeksHeading: "สิ่งที่ฉันอยากฟังจากคุณ",
     weeksSub:
@@ -155,7 +164,7 @@ export function homeMetadata(locale: Locale): Metadata {
 
 // Structured data for the homepage: the site and the app it presents. Uses the
 // locale's own approved meta description — no new copy.
-export function homeJsonLd(locale: Locale): string {
+export function homeJsonLd(locale: Locale, shot?: { src: string } | null): string {
   const t = CHROME[locale];
   const base = "https://agenticjournaling.com";
   const url = `${base}${localePath(locale, "home")}`.replace(/\/$/, "") || base;
@@ -186,6 +195,16 @@ export function homeJsonLd(locale: Locale): string {
         url,
         inLanguage: ["en", "de", "zh", "th"],
         author,
+        ...(shot
+          ? {
+              screenshot: {
+                "@type": "ImageObject",
+                contentUrl: `${base}${shot.src}`,
+                caption: t.screenshotAlt,
+                inLanguage: locale,
+              },
+            }
+          : {}),
       },
     ],
   });
