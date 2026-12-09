@@ -205,16 +205,17 @@ body {
   width: 168px;
   height: 200px;
   margin: var(--space-6) auto 0;
-  border-radius: 22px 22px 0 0;
+  border-radius: 22px;
   overflow: hidden;
   box-shadow: var(--shadow-2);
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
 }
 
 .hero-shot-img {
   object-fit: cover;
-  object-position: top center;
+  /* phone peek: the conversation itself, where a part answers */
+  object-position: center 72%;
 }
 
 @media screen and (min-width: 992px) {
@@ -228,6 +229,10 @@ body {
   .section-hero-aj.has-shot .hero-container {
     margin: 0;
     max-width: 640px;
+  }
+
+  .hero-shot-img {
+    object-position: top center;
   }
 
   .hero-shot {
