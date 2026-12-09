@@ -5,6 +5,7 @@
   "scripts": {
     "test": "npm run unit && npm run e2e",
     "unit": "node --test footer-family.test.mjs",
+    "intent": "node ../scripts/check-intent-pages.mjs",
     "e2e": "playwright test"
   },
   "devDependencies": {

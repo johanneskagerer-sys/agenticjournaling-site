@@ -28,5 +28,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: locale === "en" ? 0.8 : 0.7,
   }));
 
-  return [...homeEntries, ...stepInEntries, ...essayEntries];
+  // Search-intent pages (lp-twebaudit04-i2), four languages each.
+  const intentEntries: MetadataRoute.Sitemap = (["innerParts", "ifsApp"] as const).flatMap(
+    (route) =>
+      LOCALES.map((locale) => ({
+        url: `${base}${localePath(locale, route)}`,
+        lastModified,
+        changeFrequency: "yearly" as const,
+        priority: locale === "en" ? 0.7 : 0.6,
+      }))
+  );
+
+  return [...homeEntries, ...stepInEntries, ...essayEntries, ...intentEntries];
 }

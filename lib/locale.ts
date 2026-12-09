@@ -1,3 +1,5 @@
+import { INTENT_SLUGS } from "./intentPages.mjs";
+
 // The site's four languages — same set as the essay (lib/essay.ts) and the
 // app (agenticjournaling-app/src/lib/i18n/locale.ts). en is the default and
 // lives unprefixed; de/zh/th are prefixed. Adding a fifth locale later = one
@@ -45,18 +47,26 @@ export function acceptLanguageDefaultLocale(header: string | null): Locale {
   return DEFAULT_LOCALE;
 }
 
-// Route keys for the three localized surfaces. Adding another localized page
+// Route keys for the localized surfaces. Adding another localized page
 // later = one more entry here (+ its slug in LOCALIZED_SLUGS for the proxy).
-export type RouteKey = "home" | "essay" | "stepin";
+// innerParts/ifsApp are the search-intent pages (lib/intentPages.mjs).
+export type RouteKey = "home" | "essay" | "stepin" | "innerParts" | "ifsApp";
 
 const SLUGS: Record<RouteKey, string> = {
   home: "",
   essay: "what-is-agentic-journaling",
   stepin: "step-in",
+  innerParts: INTENT_SLUGS.innerParts,
+  ifsApp: INTENT_SLUGS.ifsApp,
 };
 
 // Unprefixed slugs the proxy localizes (everything but home).
-export const LOCALIZED_SLUGS: readonly string[] = [SLUGS.essay, SLUGS.stepin];
+export const LOCALIZED_SLUGS: readonly string[] = [
+  SLUGS.essay,
+  SLUGS.stepin,
+  SLUGS.innerParts,
+  SLUGS.ifsApp,
+];
 
 export function localePath(locale: Locale, route: RouteKey): string {
   const slug = SLUGS[route];
