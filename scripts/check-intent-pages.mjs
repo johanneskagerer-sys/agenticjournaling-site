@@ -70,7 +70,14 @@ for (const key of INTENT_KEYS) {
     ok(!/<(p|h2|section|a)\b/.test(afterButton.slice(afterButton.indexOf("</a>"))), `${where}: the page ends with the button`);
     // Warm, affirmative copy: the IFS page says "inspired", never a clinical claim.
     if (key === "ifsApp") ok(/IFS/.test(t.h1) && /(inspired|inspiriert|启发|แรงบันดาลใจ)/.test(t.h1), `${where}: IFS stays "inspired by"`);
-    ok(!/\b(cure|heal(s|ing)?|treatment|diagnos\w*|certified)\b/i.test(body), `${where}: no clinical promises`);
+    // One list per language, so the check reads every locale, not just English.
+    const CLINICAL = {
+      en: /\b(cure[sd]?|heal(s|ing)?|treatment|diagnos\w*|certified)\b/i,
+      de: /(heil(t|ung|en)\b|Behandlung|Diagnose|zertifiziert)/i,
+      zh: /(治愈|疗愈|治疗方法|诊断|认证)/,
+      th: /(รักษาให้หาย|เยียวยา|วินิจฉัย|ได้รับการรับรอง)/,
+    };
+    ok(!CLINICAL[locale].test(body), `${where}: no clinical promises`);
     ok(new RegExp(`<link rel="canonical" href="${BASE}${intentPath(locale, key)}"`).test(html), `${where}: canonical URL`);
     for (const l of LOCALES)
       ok(html.includes(`hrefLang="${l}" href="${BASE}${intentPath(l, key)}"`), `${where}: hreflang ${l}`);
