@@ -962,3 +962,18 @@ body {
     padding: var(--space-5);
   }
 }
+
+/* ── Search-intent pages (journaling-with-inner-parts, ifs-inspired-journaling-app) ──
+   They reuse the essay layout; only the closing invitation is new. The scoped
+   selector keeps the step-in button's own colours inside .essay-container. */
+.intent-cta {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.intent-cta .cta-button {
+  color: var(--surface);
+  text-decoration: none;
+  min-height: 44px;
+}
