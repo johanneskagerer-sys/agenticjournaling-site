@@ -1,0 +1,13 @@
+{
+  "name": "agenticjournaling-site-e2e",
+  "private": true,
+  "description": "Dev-only checks for the site. Kept apart from the site's own package.json, so Vercel never installs or builds this folder.",
+  "scripts": {
+    "test": "npm run unit && npm run e2e",
+    "unit": "node --test footer-family.test.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  }
+}
