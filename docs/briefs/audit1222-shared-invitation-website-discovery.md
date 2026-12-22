@@ -2,10 +2,10 @@
 
 Board task `audit1222-shared-invitation-website` · site agenticjournaling.com · 22 Dec 2026 · read on `origin/dev` = `d347b2b` · PR into `dev`, Johannes promotes to `master`. Wording only. Goes live together with the app card `audit1222-shared-invitation`.
 
-> **Amendment 1, 22 Dec 2026, 08:20 UTC (Johannes): the app stays free until the end of March.** "Wir lassen die App free till end of March. Wir wollen ja noch mehr User zum Testen haben." He carries the costs until then.
+> **Amendment 1, 22 Dec 2026, 08:20 UTC (Johannes): the app stays free at least until the end of March.** "Wir lassen die App free till end of March. Wir wollen ja noch mehr User zum Testen haben." And at 08:20: "At least till end of March." So no text names an end date. He carries the costs during that time.
 >
-> - **Until 31 March the site stays as it is.** "I carry the costs for now" and "A key of your own, or mine for now" are both true, on the page, in the mail and on the home page. Question 1 is answered by this: the sentence stays.
-> - **The words in section 3 rest** until mid-March. They fit from April on, if people then bring a key of their own; Johannes confirms that before the build.
+> - **While the app is free, the site stays as it is.** "I carry the costs for now" and "A key of your own, or mine for now" are both true, on the page, in the mail and on the home page. Question 1 is answered by this: the sentence stays.
+> - **The words in section 3 rest** until mid-March. They fit once the free time ends and people bring a key of their own; Johannes decides in mid-March whether and when.
 > - **The site's other waiting work on `dev` is free to go live** at any promote. Question 2 falls away.
 > - **To check for the free time:** the invitation token was planned with `--days 200` in July (`docs/DEPLOY-FIRSTMOVERS-AUTOSEND.md:16`, committed 7 July). Unless it was minted again since, it ends around late January 2027, before the end of March. The real date can only be read from `FIRST_MOVERS_TOKEN` in Vercel. A fresh token covers new mails; links already sent carry the old one.
 
