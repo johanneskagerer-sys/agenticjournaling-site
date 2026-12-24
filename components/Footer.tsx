@@ -39,12 +39,7 @@ export default function Footer({ locale = "en" }: { locale?: Locale }) {
           ))}
         </ul>
       </nav>
-      <p>
-        &copy; 2026{" "}
-        <a href="https://johanneskagerer.de" target="_blank" rel="noopener">
-          Johannes Kagerer
-        </a>
-      </p>
+      <p>&copy; 2026</p>
     </footer>
   );
 }
