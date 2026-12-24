@@ -10,9 +10,9 @@ test("the four places keep the canonical order and URLs", () => {
 });
 
 test("EN and DE carry the signed-off lines from the canonical block", () => {
-  assert.deepEqual(FAMILY.en.lines, ["person and author", "the memoir", "coaching conversations", "the app"]);
+  assert.deepEqual(FAMILY.en.lines, ["person and author", "the memoir", "coaching signature", "the app"]);
   assert.equal(FAMILY.en.label, "Four places, one thread");
-  assert.deepEqual(FAMILY.de.lines, ["Person und Autor", "das Memoir", "Coaching-Gespräche", "die App"]);
+  assert.deepEqual(FAMILY.de.lines, ["Person und Autor", "das Memoir", "Coaching mit Handschrift", "die App"]);
   assert.equal(FAMILY.de.label, "Vier Orte, ein Faden");
 });
 
