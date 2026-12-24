@@ -1,4 +1,4 @@
-import { INTENT_SLUGS } from "./intentPages.mjs";
+import { INTENT_LOCALES, INTENT_SLUGS } from "./intentPages.mjs";
 
 // The site's four languages — same set as the essay (lib/essay.ts) and the
 // app (agenticjournaling-app/src/lib/i18n/locale.ts). en is the default and
@@ -68,6 +68,20 @@ export const LOCALIZED_SLUGS: readonly string[] = [
   SLUGS.ifsApp,
 ];
 
+// The languages a page is live in. The search-intent pages wait for a native read
+// in zh/th (lib/intentPages.mjs); every other page has all four.
+export function routeLocales(route: RouteKey): readonly Locale[] {
+  return route === "innerParts" || route === "ifsApp"
+    ? LOCALES.filter((l) => INTENT_LOCALES.includes(l))
+    : LOCALES;
+}
+
+// "/ifs-inspired-journaling-app" for zh → en, while that page has no zh yet.
+export function slugIsLive(locale: Locale, slug: string): boolean {
+  const route = (Object.keys(SLUGS) as RouteKey[]).find((k) => SLUGS[k] === slug);
+  return !route || routeLocales(route).includes(locale);
+}
+
 export function localePath(locale: Locale, route: RouteKey): string {
   const slug = SLUGS[route];
   if (locale === DEFAULT_LOCALE) return slug ? `/${slug}` : "/";
@@ -78,7 +92,7 @@ const BASE = "https://agenticjournaling.com";
 
 export function hreflangAlternates(route: RouteKey): Record<string, string> {
   const alternates: Record<string, string> = {};
-  for (const locale of LOCALES) {
+  for (const locale of routeLocales(route)) {
     alternates[locale] = `${BASE}${localePath(locale, route)}`;
   }
   alternates["x-default"] = `${BASE}${localePath(DEFAULT_LOCALE, route)}`;

@@ -27,6 +27,9 @@ export type ChromeStrings = {
   footerBornFrom: string;
 };
 
+const SCREENSHOT_ALT_EN =
+  "The Room in agenticjournaling on a phone: a short sample conversation in which a person writes and one of their inner parts answers in its own voice.";
+
 export const CHROME: Record<Locale, ChromeStrings> = {
   en: {
     metaTitle: "agenticjournaling — Journal · Relate · Integrate",
@@ -36,8 +39,7 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "Where your inner parts have agency — they meet what you journal, speak in their own voice, and come into relationship with you — helping you see, value and integrate what lives inside you.",
     subline: "Built to be inhabited, not subscribed to.",
     essayLink: "What is agentic journaling?",
-    screenshotAlt:
-      "The Room in agenticjournaling on a phone: a short sample conversation in which a person writes and one of their inner parts answers in its own voice.",
+    screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "Step in",
     weeksHeading: "What I’d love to hear",
     weeksSub:
@@ -96,8 +98,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "你的内在部分在这里拥有能动性——它们回应你写下的文字，用自己的声音说话，并与你建立关系——帮助你看见、珍视并整合内心所拥有的一切。",
     subline: "生来是要被居住，而不是被订阅。",
     essayLink: "什么是 agentic journaling？",
-    screenshotAlt:
-      "手机上的 agenticjournaling 的 Room：一段简短的示例对话，一个人在书写，他内在的一个部分用自己的声音回应。",
+    // Draft waiting for a native read, English until then: "手机上的 agenticjournaling 的 Room：一段简短的示例对话，一个人在书写，他内在的一个部分用自己的声音回应。"
+    screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "走进来",
     weeksHeading: "我想听你说的",
     weeksSub:
@@ -126,8 +128,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     lead: "ที่ซึ่งส่วนต่าง ๆ ภายในตัวคุณมีความเป็นผู้กระทำ — พวกเขาตอบรับสิ่งที่คุณเขียน พูดด้วยเสียงของตัวเอง และเข้าสู่ความสัมพันธ์กับคุณ — เพื่อช่วยให้คุณมองเห็น เห็นคุณค่า และหลอมรวมสิ่งที่มีชีวิตอยู่ภายในตัวคุณ",
     subline: "สร้างมาเพื่ออยู่อาศัย ไม่ใช่เพื่อสมัครสมาชิก",
     essayLink: "agentic journaling คืออะไร",
-    screenshotAlt:
-      "Room ของ agenticjournaling บนโทรศัพท์: บทสนทนาตัวอย่างสั้น ๆ ที่คนหนึ่งเขียน และส่วนหนึ่งในตัวเขาตอบด้วยเสียงของตัวเอง",
+    // Draft waiting for a native read, English until then: "Room ของ agenticjournaling บนโทรศัพท์: บทสนทนาตัวอย่างสั้น ๆ ที่คนหนึ่งเขียน และส่วนหนึ่งในตัวเขาตอบด้วยเสียงของตัวเอง"
+    screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "ก้าวเข้ามา",
     weeksHeading: "สิ่งที่ฉันอยากฟังจากคุณ",
     weeksSub:

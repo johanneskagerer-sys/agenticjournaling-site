@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LOCALES, localePath } from "@/lib/locale";
+import { LOCALES, localePath, routeLocales } from "@/lib/locale";
 
 export const dynamic = "force-static";
 
@@ -28,10 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: locale === "en" ? 0.8 : 0.7,
   }));
 
-  // Search-intent pages (lp-twebaudit04-i2), four languages each.
+  // Search-intent pages (lp-twebaudit04-i2), in every language that is live.
   const intentEntries: MetadataRoute.Sitemap = (["innerParts", "ifsApp"] as const).flatMap(
     (route) =>
-      LOCALES.map((locale) => ({
+      routeLocales(route).map((locale) => ({
         url: `${base}${localePath(locale, route)}`,
         lastModified,
         changeFrequency: "yearly" as const,

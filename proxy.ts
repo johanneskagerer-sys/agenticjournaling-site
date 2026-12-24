@@ -6,6 +6,7 @@ import {
   isLocale,
   acceptLanguageDefaultLocale,
   LOCALIZED_SLUGS,
+  slugIsLive,
   type Locale,
 } from "@/lib/locale";
 
@@ -58,6 +59,16 @@ export function proxy(request: NextRequest) {
   // Explicit non-en visit (switcher click or a direct /de /zh /th link) —
   // always respected as-is; just remember it for next time.
   if (pathLocale) {
+    // A page still waiting for its native read opens in English; the visitor's
+    // language is remembered for every other page.
+    const slug = pathname.split("/").slice(2).join("/");
+    if (!slugIsLive(pathLocale, slug)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${slug}`;
+      const res = NextResponse.redirect(url, 307);
+      res.cookies.set(LOCALE_COOKIE, pathLocale, { path: "/", maxAge: LOCALE_COOKIE_MAX_AGE });
+      return res;
+    }
     const res = NextResponse.next();
     res.cookies.set(LOCALE_COOKIE, pathLocale, {
       path: "/",
@@ -70,9 +81,11 @@ export function proxy(request: NextRequest) {
   // the cookie, else Accept-Language.
   if (pathname === "/" || isLocalizedSlugPath(pathname)) {
     const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
-    const locale: Locale = isLocale(cookieLocale)
+    const wanted: Locale = isLocale(cookieLocale)
       ? cookieLocale
       : acceptLanguageDefaultLocale(request.headers.get("accept-language"));
+    const waiting = !slugIsLive(wanted, pathname.slice(1));
+    const locale: Locale = waiting ? DEFAULT_LOCALE : wanted;
 
     if (locale !== DEFAULT_LOCALE) {
       const url = request.nextUrl.clone();
@@ -88,7 +101,7 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = pathname === "/" ? "/en" : `/en${pathname}`;
     const res = NextResponse.rewrite(url);
-    if (!isLocale(cookieLocale)) {
+    if (!isLocale(cookieLocale) && !waiting) {
       res.cookies.set(LOCALE_COOKIE, "en", { path: "/", maxAge: LOCALE_COOKIE_MAX_AGE });
     }
     return res;
