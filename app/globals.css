@@ -852,14 +852,44 @@ body {
   margin: 0 0 var(--space-4) 0;
 }
 
+.site-family {
+  /* The thread that joins the four places; each place sits on it as a small
+     diamond, the shape of the logo. The current place carries the warm centre. */
+  --thread: color-mix(in srgb, var(--ink-soft) 38%, transparent);
+  --thread-y: 0.6em;
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+}
+
 .site-family ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-2) var(--space-5);
+}
+
+.site-family li {
+  position: relative;
+  padding-top: 1.75em;
+}
+
+.site-family li::before {
+  content: "";
+  position: absolute;
+  top: var(--thread-y);
+  left: 0;
+  right: 0;
+  height: var(--hairline);
+  background: var(--thread);
+}
+
+.site-family li:first-child::before {
+  left: 50%;
+}
+
+.site-family li:last-child::before {
+  right: 50%;
 }
 
 .site-family a,
@@ -870,30 +900,51 @@ body {
   justify-content: center;
   text-align: center;
   min-height: calc(var(--space-7) - var(--space-1));
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-1);
   text-decoration: none;
 }
 
+.site-family a::before,
+.site-family .family-current::before {
+  content: "";
+  position: absolute;
+  top: var(--thread-y);
+  left: 50%;
+  width: 0.65em;
+  height: 0.9em;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: color-mix(in srgb, var(--ink-soft) 55%, var(--ground));
+}
+
+.site-family .family-current::before {
+  width: 0.95em;
+  height: 1.3em;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, var(--ground)) 0, var(--accent) 70%);
+}
+
 .site-family .family-name {
-  font-family: var(--font-serif);
-  font-size: var(--step--1);
-  font-weight: 500;
+  font-size: var(--step-0);
+  font-weight: 400;
   color: var(--ink);
 }
 
 .site-family .family-line {
-  font-family: var(--font-serif);
-  font-size: var(--step--1);
+  font-style: italic;
   color: var(--ink-soft);
 }
 
 .site-family .family-current .family-name {
-  color: var(--ink-soft);
+  color: var(--accent-ink);
 }
 
 .site-family a:hover .family-name {
   color: var(--accent-ink);
+}
+
+.site-family a:hover::before {
+  background: var(--accent);
 }
 
 .site-family a:focus-visible {
@@ -902,10 +953,71 @@ body {
 }
 
 @media (max-width: 768px) {
+  /* On a phone the thread runs down the left, one place per line. */
+  .site-family {
+    --thread-x: 0.5em;
+  }
+
   .site-family ul {
     flex-direction: column;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .site-family li {
+    padding: 0 0 0 1.75em;
+  }
+
+  .site-family li::before {
+    top: 0;
+    bottom: 0;
+    left: var(--thread-x);
+    right: auto;
+    width: var(--hairline);
+    height: auto;
+  }
+
+  .site-family li:first-child::before {
+    left: var(--thread-x);
+    top: 50%;
+  }
+
+  .site-family li:last-child::before {
+    right: auto;
+    bottom: 50%;
+  }
+
+  .site-family a,
+  .site-family .family-current {
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1);
+    justify-content: flex-start;
+    column-gap: 0.6em;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .site-family a::before,
+  .site-family .family-current::before {
+    top: calc(50% - 0.1em);
+    left: var(--thread-x);
+  }
+
+  .site-family .family-name {
+    font-size: inherit;
+  }
+
+  /* a small mark between name and line; drawn, so link names stay as written */
+  .site-family .family-name::after {
+    content: "";
+    display: inline-block;
+    width: 0.18em;
+    height: 0.18em;
+    margin-left: 0.6em;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    vertical-align: middle;
   }
 }
 
