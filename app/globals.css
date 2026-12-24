@@ -197,6 +197,56 @@ body {
   margin: auto;
 }
 
+/* Product screenshot (lp-twebaudit04-i1): the Room in a phone frame, placed as
+   delivered. Phone: a gentle peek under the step-in button, top of the screen
+   visible, so the first screen holds both. Desktop: beside the words. */
+.hero-shot {
+  position: relative;
+  width: 168px;
+  height: 200px;
+  margin: var(--space-6) auto 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+}
+
+.hero-shot-img {
+  object-fit: cover;
+  /* phone peek: the conversation itself, where a part answers */
+  object-position: center 72%;
+}
+
+@media screen and (min-width: 992px) {
+  .section-hero-aj.has-shot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+  }
+
+  .section-hero-aj.has-shot .hero-container {
+    margin: 0;
+    max-width: 640px;
+  }
+
+  .hero-shot-img {
+    object-position: top center;
+  }
+
+  .hero-shot {
+    flex: none;
+    width: 280px;
+    height: auto;
+    aspect-ratio: 9 / 19.5;
+    margin: 0;
+    border-radius: 32px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .heading-main {
   opacity: 0.88;
   color: var(--ink);
@@ -797,6 +847,180 @@ body {
   border-bottom-color: var(--ink);
 }
 
+/* ── Shared footer: four places, one thread (canonical block: johanneskagerer.de brief lp-twebaudit07 §8) ── */
+.site-family {
+  margin: 0 0 var(--space-4) 0;
+}
+
+.site-family {
+  /* The thread that joins the four places; each place sits on it as a small
+     diamond, the shape of the logo. The current place carries the warm centre. */
+  --thread: color-mix(in srgb, var(--ink-soft) 38%, transparent);
+  --thread-y: 0.6em;
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+}
+
+.site-family ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.site-family li {
+  position: relative;
+  padding-top: 1.75em;
+}
+
+.site-family li::before {
+  content: "";
+  position: absolute;
+  top: var(--thread-y);
+  left: 0;
+  right: 0;
+  height: var(--hairline);
+  background: var(--thread);
+}
+
+.site-family li:first-child::before {
+  left: 50%;
+}
+
+.site-family li:last-child::before {
+  right: 50%;
+}
+
+.site-family a,
+.site-family .family-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(var(--space-7) - var(--space-1));
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-1);
+  text-decoration: none;
+}
+
+.site-family a::before,
+.site-family .family-current::before {
+  content: "";
+  position: absolute;
+  top: var(--thread-y);
+  left: 50%;
+  width: 0.65em;
+  height: 0.9em;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: color-mix(in srgb, var(--ink-soft) 55%, var(--ground));
+}
+
+.site-family .family-current::before {
+  width: 0.95em;
+  height: 1.3em;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, var(--ground)) 0, var(--accent) 70%);
+}
+
+.site-family .family-name {
+  font-size: var(--step-0);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.site-family .family-line {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.site-family .family-current .family-name {
+  color: var(--accent-ink);
+}
+
+.site-family a:hover .family-name {
+  color: var(--accent-ink);
+}
+
+.site-family a:hover::before {
+  background: var(--accent);
+}
+
+.site-family a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 768px) {
+  /* On a phone the thread runs down the left, one place per line. */
+  .site-family {
+    --thread-x: 0.5em;
+  }
+
+  .site-family ul {
+    flex-direction: column;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .site-family li {
+    padding: 0 0 0 1.75em;
+  }
+
+  .site-family li::before {
+    top: 0;
+    bottom: 0;
+    left: var(--thread-x);
+    right: auto;
+    width: var(--hairline);
+    height: auto;
+  }
+
+  .site-family li:first-child::before {
+    left: var(--thread-x);
+    top: 50%;
+  }
+
+  .site-family li:last-child::before {
+    right: auto;
+    bottom: 50%;
+  }
+
+  .site-family a,
+  .site-family .family-current {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    column-gap: 0.6em;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .site-family a::before,
+  .site-family .family-current::before {
+    top: calc(50% - 0.1em);
+    left: var(--thread-x);
+  }
+
+  .site-family .family-name {
+    font-size: inherit;
+  }
+
+  /* a small mark between name and line; drawn, so link names stay as written */
+  .site-family .family-name::after {
+    content: "";
+    display: inline-block;
+    width: 0.18em;
+    height: 0.18em;
+    margin-left: 0.6em;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    vertical-align: middle;
+  }
+}
+
 /* ─────────────────────────────────────
    Responsive: Tablet (≤ 991px)
    ───────────────────────────────────── */
@@ -849,4 +1073,19 @@ body {
   .fm-form {
     padding: var(--space-5);
   }
+}
+
+/* ── Search-intent pages (journaling-with-inner-parts, ifs-inspired-journaling-app) ──
+   They reuse the essay layout; only the closing invitation is new. The scoped
+   selector keeps the step-in button's own colours inside .essay-container. */
+.intent-cta {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.intent-cta .cta-button {
+  color: var(--surface);
+  text-decoration: none;
+  min-height: 44px;
 }
