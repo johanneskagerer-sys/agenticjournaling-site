@@ -1,9 +1,10 @@
 // E2E for the search-intent pages (lp-twebaudit04-i2), one group per acceptance
 // criterion, at phone 390 and desktop 1440. Run from e2e/ after `npm run build`.
 import { test, expect } from "@playwright/test";
-import { INTENT_KEYS, INTENT_COPY, intentPath } from "../lib/intentPages.mjs";
+import { INTENT_KEYS, INTENT_COPY, INTENT_LOCALES, intentPath } from "../lib/intentPages.mjs";
 
-const LOCALES = ["en", "de", "zh", "th"];
+const LOCALES = INTENT_LOCALES;
+const WAITING = ["en", "de", "zh", "th"].filter((l) => !LOCALES.includes(l));
 const BASE = "https://agenticjournaling.com";
 const prefix = (locale) => (locale === "en" ? "" : `/${locale}`);
 
@@ -53,7 +54,7 @@ test.describe("AC1: a search-intent page in any language answers its question wa
   });
 });
 
-test.describe("AC2: sitemap.xml and llms.txt list each new page in all four languages", () => {
+test.describe("AC2: sitemap.xml and llms.txt list each new page in every live language", () => {
   test("sitemap.xml and llms.txt", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const llms = await (await request.get("/llms.txt")).text();
@@ -62,6 +63,11 @@ test.describe("AC2: sitemap.xml and llms.txt list each new page in all four lang
         const url = `${BASE}${intentPath(locale, key)}`;
         expect(sitemap).toContain(`<loc>${url}</loc>`);
         expect(llms).toContain(`(${url})`);
+      }
+      for (const locale of WAITING) {
+        const url = `${BASE}${intentPath(locale, key)}`;
+        expect(sitemap).not.toContain(url);
+        expect(llms).not.toContain(url);
       }
     }
   });
@@ -81,6 +87,25 @@ test.describe("AC3: each new page's structured data is a valid WebPage with auth
         expect(ld.url).toBe(`${BASE}${intentPath(locale, key)}`);
         expect(ld.inLanguage).toBe(locale);
         expect(ld.name).toBe(INTENT_COPY[key][locale].h1);
+      });
+    }
+  }
+});
+
+test.describe("a language waiting for its native read opens the English page and keeps the visitor's language", () => {
+  for (const key of INTENT_KEYS) {
+    for (const locale of WAITING) {
+      test(intentPath(locale, key), async ({ page }) => {
+        // The first address remembers the language, the second one meets it again.
+        for (const path of [intentPath(locale, key), intentPath("en", key)]) {
+          const res = await page.goto(path);
+          expect(res.status()).toBe(200);
+          await expect(page).toHaveURL(new RegExp(`[0-9]${intentPath("en", key)}$`));
+          await expect(page.locator("html")).toHaveAttribute("lang", "en");
+          await expect(page.locator(`link[hreflang="${locale}"]`)).toHaveCount(0);
+        }
+        await page.goto("/");
+        await expect(page).toHaveURL(new RegExp(`/${locale}$`));
       });
     }
   }

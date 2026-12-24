@@ -6,9 +6,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { INTENT_KEYS, INTENT_COPY, intentPath } from "../lib/intentPages.mjs";
+import { INTENT_KEYS, INTENT_COPY, INTENT_LOCALES, intentPath } from "../lib/intentPages.mjs";
 
-const LOCALES = ["en", "de", "zh", "th"];
+const LOCALES = INTENT_LOCALES;
+const WAITING = ["en", "de", "zh", "th"].filter((l) => !LOCALES.includes(l));
 const BASE = "https://agenticjournaling.com";
 const APP = path.join(process.cwd(), ".next/server/app");
 const STEPIN = { en: "/step-in", de: "/de/step-in", zh: "/zh/step-in", th: "/th/step-in" };
@@ -84,7 +85,7 @@ for (const key of INTENT_KEYS) {
   }
 }
 
-console.log("AC2: sitemap.xml and llms.txt list each new page in all four languages");
+console.log("AC2: sitemap.xml and llms.txt list each new page in every live language, and only those");
 const sitemap = fs.readFileSync(path.join(APP, "sitemap.xml.body"), "utf8");
 const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
 for (const key of INTENT_KEYS) {
@@ -92,6 +93,10 @@ for (const key of INTENT_KEYS) {
     const url = `${BASE}${intentPath(locale, key)}`;
     ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap lists ${url}`);
     ok(llms.includes(`(${url})`), `llms.txt lists ${url}`);
+  }
+  for (const locale of WAITING) {
+    const url = `${BASE}${intentPath(locale, key)}`;
+    ok(!sitemap.includes(url) && !llms.includes(url), `${url} waits for its native read`);
   }
 }
 
@@ -124,4 +129,4 @@ if (failures) {
   console.error(`\n${failures} check(s) need a look.`);
   process.exit(1);
 }
-console.log("\nAll search-intent checks hold: 2 pages × 4 languages.");
+console.log(`\nAll search-intent checks hold: 2 pages × ${LOCALES.length} languages.`);

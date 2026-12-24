@@ -8,8 +8,9 @@ import { test, expect } from "@playwright/test";
 const HOMES = {
   "/": "The Room in agenticjournaling",
   "/de": "Der Room in agenticjournaling",
-  "/zh": "手机上的 agenticjournaling 的 Room",
-  "/th": "Room ของ agenticjournaling",
+  // zh/th carry the English line until a native speaker has read theirs (lib/chrome.ts)
+  "/zh": "The Room in agenticjournaling",
+  "/th": "The Room in agenticjournaling",
 };
 
 async function appJsonLd(page) {
