@@ -88,6 +88,9 @@ export function localePath(locale: Locale, route: RouteKey): string {
   return slug ? `/${locale}/${slug}` : `/${locale}`;
 }
 
+// The app itself, for everyone who already holds an invitation.
+export const APP_URL = "https://app.agenticjournaling.com";
+
 const BASE = "https://agenticjournaling.com";
 
 export function hreflangAlternates(route: RouteKey): Record<string, string> {
