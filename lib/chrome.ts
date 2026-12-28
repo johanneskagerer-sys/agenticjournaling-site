@@ -21,6 +21,8 @@ export type ChromeStrings = {
   essayLink: string;
   screenshotAlt: string;
   cta: string;
+  openApp: string;
+  invited: string;
   weeksHeading: string;
   weeksSub: string;
   stations: [Station, Station, Station];
@@ -41,6 +43,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     essayLink: "What is agentic journaling?",
     screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "Step in",
+    openApp: "Open app",
+    invited: "Already invited?",
     weeksHeading: "What I’d love to hear",
     weeksSub:
       "agenticjournaling is young, and it’s yours to use – in your language, at your own pace. I carry the costs for now and I am curious what it does for people – for people like you.",
@@ -71,6 +75,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     screenshotAlt:
       "Der Room in agenticjournaling auf dem Handy: ein kurzes Beispielgespräch, in dem eine Person schreibt und einer ihrer inneren Anteile mit eigener Stimme antwortet.",
     cta: "Tritt ein",
+    openApp: "App öffnen",
+    invited: "Schon eingeladen?",
     weeksHeading: "Was ich gern von dir hören würde",
     weeksSub:
       "agenticjournaling ist jung – und es gehört dir: in deiner Sprache, in deinem Tempo. Die Kosten trage vorerst ich – und ich bin neugierig, was es bei Menschen bewegt. Bei Menschen wie dir.",
@@ -101,6 +107,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     // Draft waiting for a native read, English until then: "手机上的 agenticjournaling 的 Room：一段简短的示例对话，一个人在书写，他内在的一个部分用自己的声音回应。"
     screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "走进来",
+    openApp: "打开应用",
+    invited: "已经收到邀请？",
     weeksHeading: "我想听你说的",
     weeksSub:
       "agenticjournaling 还很年轻，而它属于你——用你的语言，按你的节奏。费用目前由我承担——我很好奇它会为人们带来什么。为像你这样的人。",
@@ -131,6 +139,8 @@ export const CHROME: Record<Locale, ChromeStrings> = {
     // Draft waiting for a native read, English until then: "Room ของ agenticjournaling บนโทรศัพท์: บทสนทนาตัวอย่างสั้น ๆ ที่คนหนึ่งเขียน และส่วนหนึ่งในตัวเขาตอบด้วยเสียงของตัวเอง"
     screenshotAlt: SCREENSHOT_ALT_EN,
     cta: "ก้าวเข้ามา",
+    openApp: "เปิดแอป",
+    invited: "ได้รับคำเชิญแล้วใช่ไหม",
     weeksHeading: "สิ่งที่ฉันอยากฟังจากคุณ",
     weeksSub:
       "agenticjournaling ยังเยาว์วัย และมันเป็นของคุณ — ในภาษาของคุณ ตามจังหวะของคุณ ตอนนี้ฉันเป็นผู้รับผิดชอบค่าใช้จ่าย — และฉันอยากรู้ว่ามันทำอะไรให้ผู้คนบ้าง สำหรับคนอย่างคุณ",

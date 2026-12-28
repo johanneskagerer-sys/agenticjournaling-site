@@ -37,36 +37,44 @@ export default async function Home({
   return (
     <>
       <section className={`section-hero section-hero-aj${shot ? " has-shot" : ""}`}>
-        <div className="hero-container settle">
-          <h1 className="heading-main">
-            {t.triad[0]}
-            <span className="dot"> · </span>
-            {t.triad[1]}
-            <span className="dot"> · </span>
-            {t.triad[2]}
-          </h1>
-          <p className="paragraph-main">{t.lead}</p>
-          <p className="paragraph-sub">{t.subline}</p>
-          <p className="hero-essay-link">
-            <Link href={essayHref}>{t.essayLink}</Link>
-          </p>
-          <Link href={localePath(locale, "stepin")} className="cta-button">
-            {t.cta}
-          </Link>
+        {/* The family's one motif, warm light on a horizon (authenticarriving.com
+            carries it as the arrival). In this room the app itself rises in it. */}
+        <div className="hero-light" aria-hidden="true" />
+        <div className="hero-stage">
+          <div className="hero-container settle">
+            <h1 className="heading-main">
+              {t.triad[0]}
+              <span className="dot"> · </span>
+              {t.triad[1]}
+              <span className="dot"> · </span>
+              {t.triad[2]}
+            </h1>
+            <p className="paragraph-main">{t.lead}</p>
+            <p className="paragraph-sub">{t.subline}</p>
+            <div className="hero-actions">
+              <Link href={localePath(locale, "stepin")} className="cta-button">
+                {t.cta}
+              </Link>
+              <Link href={essayHref} className="quiet-link">
+                {t.essayLink}
+              </Link>
+            </div>
+          </div>
+          {shot && (
+            <figure className="hero-shot settle">
+              <Image
+                src={shot.src}
+                alt={t.screenshotAlt}
+                fill
+                sizes="(min-width: 992px) 340px, 320px"
+                fetchPriority="high"
+                loading="eager"
+                className="hero-shot-img"
+              />
+            </figure>
+          )}
         </div>
-        {shot && (
-          <figure className="hero-shot settle">
-            <Image
-              src={shot.src}
-              alt={t.screenshotAlt}
-              fill
-              sizes="(min-width: 992px) 280px, 160px"
-              fetchPriority="high"
-              loading="eager"
-              className="hero-shot-img"
-            />
-          </figure>
-        )}
+        <div className="hero-horizon" aria-hidden="true" />
       </section>
 
       <section className="section-weeks">
