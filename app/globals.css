@@ -347,8 +347,15 @@ body {
     justify-content: flex-start;
   }
 
+  /* one line here too, beside the phone, from the narrowest desktop on */
   .heading-main {
+    font-size: clamp(2.25rem, 3.9vw, 3.25rem);
     margin-bottom: var(--space-5);
+    white-space: nowrap;
+  }
+
+  :lang(de) .heading-main {
+    font-size: clamp(1.625rem, 2.7vw, 2.4rem);
   }
 
   .hero-shot {
