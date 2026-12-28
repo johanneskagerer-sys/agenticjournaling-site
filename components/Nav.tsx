@@ -3,11 +3,13 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CHROME } from "@/lib/chrome";
 import {
   LOCALES,
   LOCALE_LABELS,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
+  APP_URL,
   localePath,
   type Locale,
   type RouteKey,
@@ -58,17 +60,14 @@ export default function Nav({ locale }: { locale: Locale }) {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <img
-          src="/logo.svg"
-          width={44}
-          height={44}
-          alt="agenticjournaling"
-          className="logo-img"
-        />
         <Link href={localePath(locale, "home")} className="logo-font">
+          <img src="/logo.svg" width={36} height={36} alt="" className="logo-img" />
           agenticjournaling
         </Link>
         <div className="nav-menu">
+          <a href={APP_URL} className="nav-app">
+            {CHROME[locale].openApp}
+          </a>
           <details className="lang-switcher" ref={detailsRef}>
             <summary
               className="lang-current"

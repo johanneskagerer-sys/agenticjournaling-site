@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { STEP_IN } from "@/lib/stepIn";
 import type { Locale } from "@/lib/locale";
 
@@ -8,7 +8,7 @@ type Status = "idle" | "sending" | "sent" | "nudge" | "hiccup";
 
 const CONTACT = "info@agenticjournaling.com";
 
-export default function StepInForm({ locale }: { locale: Locale }) {
+export default function StepInForm({ locale, lead }: { locale: Locale; lead: string }) {
   const t = STEP_IN[locale].form;
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -16,6 +16,13 @@ export default function StepInForm({ locale }: { locale: Locale }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const confirmRef = useRef<HTMLDivElement>(null);
+
+  // The confirmation is far shorter than the form it replaces: bring it into view,
+  // so on a phone the answer meets the person where they tapped.
+  useEffect(() => {
+    if (status === "sent") confirmRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   const timeZones = useMemo(() => {
     type IntlWithSupported = {
@@ -86,7 +93,8 @@ export default function StepInForm({ locale }: { locale: Locale }) {
   // Confirmation replaces the form — the send is done, the page rests.
   if (status === "sent") {
     return (
-      <div className="fm-confirm" role="status" aria-live="polite">
+      <div className="fm-confirm settle" role="status" aria-live="polite" ref={confirmRef}>
+        <img src="/logo.svg" width={56} height={56} alt="" className="fm-confirm-mark" />
         <p className="fm-confirm-lead">{message}</p>
       </div>
     );
@@ -98,6 +106,7 @@ export default function StepInForm({ locale }: { locale: Locale }) {
 
   return (
     <form className="fm-form" onSubmit={handleSubmit}>
+      <p className="fm-form-lead">{lead}</p>
       <div className="fm-row fm-row-2">
         <label className="fm-field">
           <span className="fm-label">
@@ -106,6 +115,7 @@ export default function StepInForm({ locale }: { locale: Locale }) {
           <input
             type="text"
             required
+            autoComplete="given-name"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             className="fm-input"
@@ -118,6 +128,7 @@ export default function StepInForm({ locale }: { locale: Locale }) {
           <input
             type="text"
             required
+            autoComplete="family-name"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
             className="fm-input"
@@ -150,6 +161,8 @@ export default function StepInForm({ locale }: { locale: Locale }) {
         </span>
         <input
           type="email"
+          autoComplete="email"
+          inputMode="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
