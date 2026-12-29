@@ -5,6 +5,7 @@ import {
   TOKEN_PLACEHOLDER,
 } from "./invitation";
 import { STEP_IN, fill } from "@/lib/stepIn";
+import { EMAIL_RE } from "@/lib/email";
 import { isLocale, type Locale } from "@/lib/locale";
 
 // Node runtime: the Resend SDK sends the mail server-side, from info@.
@@ -16,9 +17,6 @@ export const runtime = "nodejs";
 
 const FROM = "agenticjournaling <info@agenticjournaling.com>";
 const RECORD_BCC = "info@agenticjournaling.com"; // inbox stays the roster of record
-
-// Basic shape check — a real address has one @, a dot in the domain, no spaces.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Body = {
   firstName?: string;

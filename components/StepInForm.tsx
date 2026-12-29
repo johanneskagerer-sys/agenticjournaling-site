@@ -1,12 +1,49 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, InputHTMLAttributes, useEffect, useMemo, useRef, useState } from "react";
 import { STEP_IN } from "@/lib/stepIn";
+import { EMAIL_RE } from "@/lib/email";
 import type { Locale } from "@/lib/locale";
 
 type Status = "idle" | "sending" | "sent" | "nudge" | "hiccup";
 
+type FieldKey = "firstName" | "lastName" | "timeZone" | "email";
+const FIELDS: FieldKey[] = ["firstName", "lastName", "timeZone", "email"];
+const fieldId = (key: FieldKey) => `fm-${key}`;
+
 const CONTACT = "info@agenticjournaling.com";
+
+// One field of the form: its label, its input and, when it is still open on
+// sending, a quiet line beneath it that the input names as its description.
+function Field({
+  id,
+  label,
+  hint,
+  children,
+  ...input
+}: { id: string; label: string; hint?: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div className="fm-field">
+      <label className="fm-label" htmlFor={id}>
+        {label} <span className="fm-required" aria-hidden="true">*</span>
+      </label>
+      <input
+        {...input}
+        id={id}
+        required
+        className="fm-input"
+        aria-invalid={hint ? true : undefined}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+      />
+      {hint && (
+        <p className="fm-hint" id={`${id}-hint`}>
+          {hint}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+}
 
 export default function StepInForm({ locale, lead }: { locale: Locale; lead: string }) {
   const t = STEP_IN[locale].form;
@@ -16,6 +53,7 @@ export default function StepInForm({ locale, lead }: { locale: Locale; lead: str
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [hints, setHints] = useState<Partial<Record<FieldKey, string>>>({});
   const confirmRef = useRef<HTMLDivElement>(null);
 
   // The confirmation is far shorter than the form it replaces: bring it into view,
@@ -57,8 +95,33 @@ export default function StepInForm({ locale, lead }: { locale: Locale; lead: str
     }
   }, []);
 
+  // What is still open, in the site's own words (the form is noValidate, so the
+  // browser's bubble stays away).
+  function openFields() {
+    const values = { firstName, lastName, timeZone, email };
+    const open: Partial<Record<FieldKey, string>> = {};
+    for (const key of FIELDS) {
+      if (!values[key].trim()) open[key] = t.hints[key];
+    }
+    if (!open.email && !EMAIL_RE.test(email.trim())) open.email = t.nudge;
+    return open;
+  }
+
+  // The hint rests as soon as the person writes in its field.
+  function rest(key: FieldKey) {
+    setHints((h) => (h[key] ? { ...h, [key]: undefined } : h));
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const open = openFields();
+    setHints(open);
+    const first = FIELDS.find((key) => open[key]);
+    if (first) {
+      setStatus("idle");
+      document.getElementById(fieldId(first))?.focus();
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/first-movers", {
@@ -105,71 +168,68 @@ export default function StepInForm({ locale, lead }: { locale: Locale; lead: str
   const [tailBefore, tailAfter] = t.hiccupTail.split("{email}");
 
   return (
-    <form className="fm-form" onSubmit={handleSubmit}>
+    <form className="fm-form" onSubmit={handleSubmit} noValidate>
       <p className="fm-form-lead">{lead}</p>
       <div className="fm-row fm-row-2">
-        <label className="fm-field">
-          <span className="fm-label">
-            {t.firstName} <span className="fm-required">*</span>
-          </span>
-          <input
-            type="text"
-            required
-            autoComplete="given-name"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            className="fm-input"
-          />
-        </label>
-        <label className="fm-field">
-          <span className="fm-label">
-            {t.lastName} <span className="fm-required">*</span>
-          </span>
-          <input
-            type="text"
-            required
-            autoComplete="family-name"
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            className="fm-input"
-          />
-        </label>
-      </div>
-      <label className="fm-field">
-        <span className="fm-label">
-          {t.timeZone} <span className="fm-required">*</span>
-        </span>
-        <input
+        <Field
+          id={fieldId("firstName")}
+          label={t.firstName}
+          hint={hints.firstName}
           type="text"
-          required
-          list="fm-timezones"
-          value={timeZone}
-          onChange={(e) => setTimeZone(e.target.value)}
-          placeholder={t.tzPlaceholder}
-          className="fm-input"
-          autoComplete="off"
+          autoComplete="given-name"
+          value={firstName}
+          onChange={(e) => {
+            setFirstName(e.target.value);
+            rest("firstName");
+          }}
         />
+        <Field
+          id={fieldId("lastName")}
+          label={t.lastName}
+          hint={hints.lastName}
+          type="text"
+          autoComplete="family-name"
+          value={lastName}
+          onChange={(e) => {
+            setLastName(e.target.value);
+            rest("lastName");
+          }}
+        />
+      </div>
+      <Field
+        id={fieldId("timeZone")}
+        label={t.timeZone}
+        hint={hints.timeZone}
+        type="text"
+        list="fm-timezones"
+        placeholder={t.tzPlaceholder}
+        autoComplete="off"
+        value={timeZone}
+        onChange={(e) => {
+          setTimeZone(e.target.value);
+          rest("timeZone");
+        }}
+      >
         <datalist id="fm-timezones">
           {timeZones.map((tz) => (
             <option key={tz} value={tz} />
           ))}
         </datalist>
-      </label>
-      <label className="fm-field">
-        <span className="fm-label">
-          {t.email} <span className="fm-required">*</span>
-        </span>
-        <input
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
-          className="fm-input"
-        />
-      </label>
+      </Field>
+      <Field
+        id={fieldId("email")}
+        label={t.email}
+        hint={hints.email}
+        type="email"
+        autoComplete="email"
+        inputMode="email"
+        placeholder="you@example.com"
+        value={email}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          rest("email");
+        }}
+      />
       <button type="submit" className="fm-submit" disabled={status === "sending"}>
         {status === "sending" ? t.sending : t.send}
       </button>

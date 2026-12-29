@@ -27,6 +27,9 @@ export type StepInStrings = {
     help: string;
     confirm: string;
     nudge: string;
+    // Shown under a field that is still open when the form is sent, in place of
+    // the browser's own bubble. The email's shape is answered by `nudge`.
+    hints: { firstName: string; lastName: string; timeZone: string; email: string };
     hiccup: string;
     hiccupTail: string;
   };
@@ -79,6 +82,12 @@ export const STEP_IN: Record<Locale, StepInStrings> = {
       help: "Enter your details and your invitation arrives in your inbox, in a moment.",
       confirm: "Your invitation is on its way – check your inbox.",
       nudge: "Could you check that email address? Then we’ll send it right over.",
+      hints: {
+        firstName: "What may we call you?",
+        lastName: "And your last name?",
+        timeZone: "Which city are you in?",
+        email: "Where may we send your invitation?",
+      },
       hiccup: "Something hiccuped on our side.",
       hiccupTail:
         "You can also write directly to {email} with your name and time zone, and we’ll bring you in.",
@@ -134,6 +143,12 @@ export const STEP_IN: Record<Locale, StepInStrings> = {
       help: "Trag deine Angaben ein – deine Einladung landet in einem Moment in deinem Postfach.",
       confirm: "Deine Einladung ist unterwegs – schau in dein Postfach.",
       nudge: "Magst du die E-Mail-Adresse noch einmal prüfen? Dann schicken wir sie gleich los.",
+      hints: {
+        firstName: "Wie dürfen wir dich nennen?",
+        lastName: "Und dein Nachname?",
+        timeZone: "In welcher Stadt bist du?",
+        email: "Wohin dürfen wir deine Einladung schicken?",
+      },
       hiccup: "Bei uns hat etwas gehakt.",
       hiccupTail:
         "Du kannst auch direkt an {email} schreiben, mit Namen und Zeitzone – dann holen wir dich hinein.",
@@ -189,6 +204,12 @@ export const STEP_IN: Record<Locale, StepInStrings> = {
       help: "填写你的信息，邀请片刻之后就会送到你的邮箱。",
       confirm: "你的邀请已在路上——请查看邮箱。",
       nudge: "能再确认一下邮箱地址吗？确认后我们马上发送。",
+      hints: {
+        firstName: "我们可以怎么称呼你？",
+        lastName: "你的姓氏是？",
+        timeZone: "你在哪座城市？",
+        email: "邀请送到哪个邮箱好呢？",
+      },
       hiccup: "我们这边出了点小问题。",
       hiccupTail: "你也可以直接写信到 {email}，附上你的名字和时区，我们会把你带进来。",
     },
@@ -241,6 +262,12 @@ export const STEP_IN: Record<Locale, StepInStrings> = {
       help: "กรอกข้อมูลของคุณ แล้วคำเชิญจะถึงกล่องจดหมายในอีกสักครู่",
       confirm: "คำเชิญของคุณกำลังเดินทางมา — ลองดูในกล่องจดหมาย",
       nudge: "ช่วยตรวจสอบอีเมลอีกครั้งได้ไหม แล้วเราจะส่งให้ทันที",
+      hints: {
+        firstName: "ให้เราเรียกคุณว่าอะไรดี",
+        lastName: "แล้วนามสกุลของคุณล่ะ",
+        timeZone: "ตอนนี้คุณอยู่เมืองไหน",
+        email: "ให้เราส่งคำเชิญไปที่อีเมลไหนดี",
+      },
       hiccup: "มีบางอย่างติดขัดทางฝั่งเรา",
       hiccupTail: "คุณสามารถเขียนตรงมาที่ {email} พร้อมชื่อและเขตเวลาของคุณ แล้วเราจะพาคุณเข้ามา",
     },
